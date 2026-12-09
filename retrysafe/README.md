@@ -55,6 +55,26 @@ The script sends ten requests concurrently using `Promise.all`, then verifies th
 ```text
 PASS: 10 simultaneous requests produced exactly one charge.
 ```
+Actual output from a run (10 concurrent requests, same Idempotency-Key):
+
+```text
+┌─────────┬─────────┬──────┬─────────────┬─────────────────────────────┐
+│ (index) │ request │ http │ status      │ charge_id                   │
+├─────────┼─────────┼──────┼─────────────┼─────────────────────────────┤
+│ 0       │ 1       │ 201  │ 'succeeded' │ 'cmxfrco41000a7bkn0hjbzxq6' │
+│ 1       │ 2       │ 201  │ 'succeeded' │ 'cmxfrco41000a7bkn0hjbzxq6' │
+│ 2       │ 3       │ 201  │ 'succeeded' │ 'cmxfrco41000a7bkn0hjbzxq6' │
+│ 3       │ 4       │ 201  │ 'succeeded' │ 'cmxfrco41000a7bkn0hjbzxq6' │
+│ 4       │ 5       │ 201  │ 'succeeded' │ 'cmxfrco41000a7bkn0hjbzxq6' │
+│ 5       │ 6       │ 201  │ 'succeeded' │ 'cmxfrco41000a7bkn0hjbzxq6' │
+│ 6       │ 7       │ 201  │ 'succeeded' │ 'cmxfrco41000a7bkn0hjbzxq6' │
+│ 7       │ 8       │ 201  │ 'succeeded' │ 'cmxfrco41000a7bkn0hjbzxq6' │
+│ 8       │ 9       │ 201  │ 'succeeded' │ 'cmxfrco41000a7bkn0hjbzxq6' │
+│ 9       │ 10      │ 201  │ 'succeeded' │ 'cmxfrco41000a7bkn0hjbzxq6' │
+└─────────┴─────────┴──────┴─────────────┴─────────────────────────────┘
+{ requestsSent: 10, newProcessorCharges: 1, uniqueChargeIds: 1 }
+PASS: 10 simultaneous requests produced exactly one charge.
+```
 
 ## API contract
 
